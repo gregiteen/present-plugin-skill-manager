@@ -1,0 +1,428 @@
+{
+  "id": "skill-manager",
+  "name": "Skill Manager",
+  "version": "1.2.16",
+  "description": "Conservative skill optimization on an explicitly selected daemon node and authorized roots.",
+  "reuse": {
+    "commands": [
+      "total-recall auth secret",
+      "total-recall decision run"
+    ],
+    "owned": "Authorized skill audits, optimization, metadata routing, controlled IDE intake, and revision-checked canonical skill updates."
+  },
+  "license": "MIT",
+  "use_cases": [
+    "skills",
+    "automation"
+  ],
+  "gate": {
+    "tasks": [
+      "Audit or optimize skills",
+      "Find which skill fits a task",
+      "Research a skill gap and draft a skill for review",
+      "Configure skill optimization on change",
+      "Export or update a registered canonical skill at a specific revision",
+      "Bump a registered skill version at a specific revision"
+    ],
+    "owned_commands": []
+  },
+  "cli": {
+    "answers_help": true,
+    "command": "skill-manager",
+    "handler": "./cli.mjs",
+    "subcommands": [
+      {
+        "name": "configure",
+        "description": "Select a node and authorized skill roots from a JSON configuration",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "root-preview",
+        "description": "Preview exact skill root enrollment without replacing existing configuration",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "root-apply",
+        "description": "Apply a revision-reviewed skill root enrollment, preserving configuration",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "status",
+        "description": "Show selection, configuration and last report",
+        "effect": "read"
+      },
+      {
+        "name": "audit",
+        "description": "Inspect changed skill packages without applying changes",
+        "effect": "read"
+      },
+      {
+        "name": "optimize",
+        "description": "Run configured conservative optimization on the selected node, optionally with --package <path>",
+        "effect": "write"
+      },
+      {
+        "name": "gap",
+        "description": "Research a topic with --evidence <session ref> and optional --lesson-models <JSON pairs>, then record a review draft",
+        "effect": "write",
+        "timeout_ms": 600000
+      },
+      {
+        "name": "route",
+        "description": "Suggest one skill using metadata or a configured provider and record the result",
+        "effect": "write",
+        "terminal_only_args": [
+          "--repo"
+        ]
+      },
+      {
+        "name": "discover-ide",
+        "description": "List skill packages in authorized IDE sources",
+        "effect": "read"
+      },
+      {
+        "name": "ingest-ide",
+        "description": "Preview ingestion without writing to disk or registry",
+        "effect": "read"
+      },
+      {
+        "name": "ingest-ide-apply",
+        "description": "Copy and register IDE skills from the approved preview revision on the selected node",
+        "effect": "write",
+        "args": [
+          {
+            "name": "revision",
+            "label": "Approved preview revision",
+            "type": "string",
+            "flag": "--revision",
+            "required": true
+          }
+        ],
+        "timeout_ms": 300000
+      },
+      {
+        "name": "export",
+        "description": "Read the registered canonical skill entrypoint, package revision, and recorded projections",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "update",
+        "description": "Preview an authored edit against the expected revision of a registered canonical skill",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "update-apply",
+        "description": "Save an exact authored edit to the registered canonical skill after checking its expected revision",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "version-preview",
+        "description": "Preview a skill version bump (metadata.version or top-level version) with its resulting revision and refusal reasons",
+        "effect": "read",
+        "terminal_only": true,
+        "args": [
+          {
+            "name": "id",
+            "label": "Skill ID",
+            "type": "string",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "scope",
+            "label": "Scope",
+            "type": "choice",
+            "flag": "--scope",
+            "options": [
+              "global",
+              "repository"
+            ],
+            "required": true
+          },
+          {
+            "name": "repo",
+            "label": "Repository path",
+            "type": "string",
+            "flag": "--repo"
+          },
+          {
+            "name": "version",
+            "label": "New version",
+            "type": "string",
+            "flag": "--version",
+            "required": true
+          },
+          {
+            "name": "expectedRevision",
+            "label": "Expected revision",
+            "type": "string",
+            "flag": "--expected-revision",
+            "required": true
+          },
+          {
+            "name": "provenance",
+            "label": "Provenance",
+            "type": "string",
+            "flag": "--provenance"
+          }
+        ]
+      },
+      {
+        "name": "version-apply",
+        "description": "Save only a skill version bump after checking the expected revision and recording provenance",
+        "effect": "write",
+        "terminal_only": true,
+        "args": [
+          {
+            "name": "id",
+            "label": "Skill ID",
+            "type": "string",
+            "positional": true,
+            "required": true
+          },
+          {
+            "name": "scope",
+            "label": "Scope",
+            "type": "choice",
+            "flag": "--scope",
+            "options": [
+              "global",
+              "repository"
+            ],
+            "required": true
+          },
+          {
+            "name": "repo",
+            "label": "Repository path",
+            "type": "string",
+            "flag": "--repo"
+          },
+          {
+            "name": "version",
+            "label": "New version",
+            "type": "string",
+            "flag": "--version",
+            "required": true
+          },
+          {
+            "name": "expectedRevision",
+            "label": "Expected revision",
+            "type": "string",
+            "flag": "--expected-revision",
+            "required": true
+          },
+          {
+            "name": "provenance",
+            "label": "Provenance",
+            "type": "string",
+            "flag": "--provenance",
+            "required": true
+          }
+        ]
+      },
+      {
+        "name": "bundled-register",
+        "description": "Preview native registry registration of the four Skill Manager bundled sources",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "bundled-register-apply",
+        "description": "Apply a reviewed bundled-source registration and preserve existing installed skill records",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "bundled-adopt",
+        "description": "Preview existing bundled installations eligible for layered adoption and explain refused targets",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "bundled-adopt-apply",
+        "description": "Apply a revision-checked bundled adoption plan and preserve repository wrappers",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "bundled-project",
+        "description": "Describe the public Core scaffold projection or build it into a new local directory",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "bundled-verify",
+        "description": "Verify an isolated Core scaffold projection against the pinned owner revision",
+        "effect": "read",
+        "terminal_only": true
+      },
+      {
+        "name": "lesson-apply",
+        "description": "Apply a reviewed lesson placement through the same revision and scope checks as an agent edit",
+        "effect": "write",
+        "terminal_only": true
+      },
+      {
+        "name": "list",
+        "description": "List installed skills from the selected brain",
+        "effect": "read"
+      },
+      {
+        "name": "find",
+        "description": "Search the skills.sh registry for a skill",
+        "effect": "read"
+      },
+      {
+        "name": "scan",
+        "description": "Security audit an installed skill directory",
+        "effect": "read"
+      },
+      {
+        "name": "create",
+        "description": "Scaffold a new skill folder in the selected brain",
+        "effect": "write"
+      },
+      {
+        "name": "install",
+        "description": "Download a skill from skills.sh, scan and register it",
+        "effect": "write"
+      },
+      {
+        "name": "remove",
+        "description": "Remove a skill from the selected brain",
+        "effect": "write"
+      },
+      {
+        "name": "register",
+        "description": "Register a skill in the global catalog from a path or name",
+        "effect": "write"
+      },
+      {
+        "name": "unregister",
+        "description": "Remove a catalog entry without deleting its copies",
+        "effect": "write"
+      },
+      {
+        "name": "deploy",
+        "description": "Copy a registered skill into a repository brain and record the install",
+        "effect": "write"
+      },
+      {
+        "name": "registry",
+        "description": "List catalog entries in the skills registry",
+        "effect": "read"
+      },
+      {
+        "name": "track",
+        "description": "Track a local repository: discover and register its skills",
+        "effect": "write"
+      },
+      {
+        "name": "discover",
+        "description": "Scan tracked or given repositories for skills",
+        "effect": "write"
+      },
+      {
+        "name": "sync",
+        "description": "Sync skills between the registry and install map",
+        "effect": "write"
+      },
+      {
+        "name": "publish",
+        "description": "Publish and share a skill to the skills.sh registry",
+        "effect": "write"
+      },
+      {
+        "name": "generate-expert",
+        "description": "Generate a repo-expert SKILL.md for a repository",
+        "effect": "write"
+      },
+      {
+        "name": "skill-status",
+        "description": "Registry status: installs, drift and verification for a skill",
+        "effect": "read"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "intent": "Inspect changed skills and apply only authorized lossless optimization",
+      "schedule": "30 4 * * 0",
+      "command": "optimize",
+      "placement": "selected-node",
+      "cost_tier": "frontier"
+    }
+  ],
+  "runtime": {
+    "modules": {
+      "watch": "src/watch.mjs",
+      "task-skills": "src/task-skills.mjs"
+    },
+    "daemon": [
+      "watch"
+    ]
+  },
+  "ui": {
+    "home": "proofing",
+    "design_tokens": "DESIGN.md",
+    "elements": [
+      {
+        "id": "proofing",
+        "kind": "panel",
+        "tag": "tr-skill-manager-proofing",
+        "module": "ui/home.js",
+        "description": "Skill proofing desk with scope, audit, routing and IDE ingestion"
+      }
+    ]
+  },
+  "auth": {
+    "plugin": "auth",
+    "methods": [
+      "passkey",
+      "google-oauth2"
+    ],
+    "session_verification": true
+  },
+  "deploy": {
+    "targets": [
+      "ssss-app",
+      "nextjs",
+      "react",
+      "flask"
+    ],
+    "required_ssss_version": ">=0.9.3",
+    "access_grants": [
+      "auth:session:verify",
+      "ssss:vault:read",
+      "ssss:vault:write",
+      "ssss:events:append"
+    ]
+  },
+  "branding": {
+    "name": "Skill Manager",
+    "color": "#86198f",
+    "accent": "#e879f9",
+    "font": "inter"
+  },
+  "status": {
+    "command": "status",
+    "refresh_seconds": 300
+  },
+  "distribution": {
+    "tier": "official",
+    "license": "open"
+  },
+  "skills": [
+    {
+      "id": "skill-manager",
+      "path": "./skills/skill-manager/SKILL.md",
+      "description": "Conservative skill optimization on an explicitly selected daemon node and authorized roots."
+    }
+  ]
+}

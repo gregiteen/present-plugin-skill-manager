@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1348a51b7cf251e74aa44f65b6f234a04d31308ec623e3e43f25816145f15f43",
+  "claims": [
+    {
+      "id": "claim_ee5863aff623479c86b3a50744f05a96",
+      "statement": "Claims are independently verifiable, evidence-backed propositions about the system.",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:73f21eadd67cd3b785820b7bf37b82f820971f9cb085a5ac50db0a59c603c31e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-13T00:31:42.669Z"
+  }
+}

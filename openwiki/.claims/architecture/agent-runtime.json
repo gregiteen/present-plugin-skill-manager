@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b0853504f7f09adfc8793ed7e373417fb53ae8b72eadfa222c74be82b00e4063",
+  "claims": [
+    {
+      "id": "claim_7d68d34271d841dca220eca4454ba686",
+      "statement": "The Agent Runtime handles skill gap resolution by validating input, dispatching research tasks, and managing the lifecycle of the gap resolution process.",
+      "evidence": [
+        {
+          "resource": "repo://src/gap.mjs#L1-L64",
+          "version": "repo-lines-v1:sha256:f5cc2dee2db0cbbb310ae6682192b96413527a1f9d6694c24a215a33d50ddcbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYTM3ZWQ4MDNmYzIzNTkxODI4Mjk5NWY2MzI2Y2VmMmY2NjUwZGI3NDJhNzdhZDgzOTkzZmE1MDlhNzAxYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9be7041aa5fb42c4ac47532f581b483a",
+      "statement": "The runtime monitors the workspace for changes and triggers optimizations when updates are detected in authorized packages.",
+      "evidence": [
+        {
+          "resource": "repo://src/watch.mjs#L1-L101",
+          "version": "repo-lines-v1:sha256:de025a8209209efedd7b69b891f6a249d0f320574cc51e47233da3519de7058c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMWEzN2VkODAzZmMyMzU5MTgyODI5OTVmNjMyNmNlZjJmNjY1MGRiNzQyYTc3YWQ4Mzk5M2ZhNTA5YTcwMWE4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_89da8c296a9e4920ab0ac68e3c678849",
+      "statement": "The core runtime initializes by loading modules, validating configuration, and starting the watch service.",
+      "evidence": [
+        {
+          "resource": "repo://src/watch.mjs#L83-L101",
+          "version": "repo-lines-v1:sha256:f7611fd80a93e7e0f828923c85d39b416e7bcd860159272e252dc6b517be5e61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZGVmMGY0ZDliMTEwYjU3Mjk4NWY5NDgxMDRlYTg5N2RmYjAwMTA2NDg1NjcwNThmM2YxYjE0MmYwYTcwNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MGQ5NjE5ZWE3Zjc3M2Y0N2U2MmNiMTliN2VjYjMyNGI3NDhmYzAxYjVmZDQ2M2YwZWU0NDk0MDlmNDE4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e79a05b7a83b48129603f066aa2cd660",
+      "statement": "The runtime integrates with the plugin system and skill optimizer to manage and optimize skills.",
+      "evidence": [
+        {
+          "resource": "repo://src/watch.mjs#L83-L101",
+          "version": "repo-lines-v1:sha256:f7611fd80a93e7e0f828923c85d39b416e7bcd860159272e252dc6b517be5e61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZGVmMGY0ZDliMTEwYjU3Mjk4NWY5NDgxMDRlYTg5N2RmYjAwMTA2NDg1NjcwNThmM2YxYjE0MmYwYTcwNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MGQ5NjE5ZWE3Zjc3M2Y0N2U2MmNiMTliN2VjYjMyNGI3NDhmYzAxYjVmZDQ2M2YwZWU0NDk0MDlmNDE4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_610b64f677a442ba8950a57d16713a96",
+      "statement": "Error handling in the runtime logs and reports failures during gap resolution and workspace monitoring.",
+      "evidence": [
+        {
+          "resource": "repo://src/gap.mjs#L45-L47",
+          "version": "repo-lines-v1:sha256:837ae591ba5b4295878add689edf5414128f356294dfb3371c9cb2bfcc50f569:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY4OWIzM2YyYzM4MjFhYzQxNTM2MWNlMDVkZmI3ZDdjNDI5ZmEwZjRiZWJmNTlkNzQ2YjVlNmQwZTQ3MTJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFiYzY4MmU3N2U5YTFmNTk2NjI0NTI3ZDM0ZGIwNjMzMmUyMTliMGUzNDcyNGNlNDJiMzkzYjNkNDZmYzkxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTFjOGQ3MGJjYmNkNDRlMTFhYjZlNjI5OGIzZGU4ZmU1OTBjMjg2MWVhYTc5YmY5MDY5ODczMTUxZWQ3NGZmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIwMjAyYWMxNTU0OTMzZDg0OTdhZWUyMzkzNTY5ZDI0MmZmZTBmOWE0MTJmZGRiNzU4ZDc0MjQzYzdmYjk0NyJ9"
+        },
+        {
+          "resource": "repo://src/watch.mjs#L35-L37",
+          "version": "repo-lines-v1:sha256:72a7ae794b3bec93f685f155a20b977b111cca7e8533f565867b25017c03ce90:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIyYjRlNzFmYmI1ZWU4ZTlmMWVjNTEyMjIzNjUwYjM4M2U3YWRjODcwMjc2M2I3MzkxM2E4ODQ2YjlhOTQ1NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg3OGEwN2Y1ZTcwYWEyNTU1NmVhMDBhZWRmZWE0ZGY5ZWY5OWVlODZkMjc0Mjc1ZTAzYjdlOTdiNGZjYWQ0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBlYmM0NGJlOWMwZDJhMzk5ZWUxNTA1YmJlYzI0ZTVjOTlmMDVkNDQ1ZTE0ZTEwNDJmZTNiMjhkMjU0OWRiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk3NWZlOTgyYmQ5ODU1NTNkNTZkNGIzMWMwZjI4YTM4OWYxNDk2NWZmZmRlMWY5MDJhMWI3NWExMWJjNWJkYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-13T00:31:42.669Z"
+  }
+}

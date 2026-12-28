@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/agent-runtime.md": {
+      "pageVersion": "sha256:b0853504f7f09adfc8793ed7e373417fb53ae8b72eadfa222c74be82b00e4063",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "8973ebf5-0a0b-4901-8701-66cb1de2ac74",
+      "gitHead": "ed05397c21ba5c64754a094774763a5b440b9b38",
+      "sourceFingerprint": "sha256:f97ec7c2e57ce679c7c309d09a13d100bdaf8001ca9067f68a76ad9219e6c5b8"
+    },
+    "/openwiki/architecture/ingest-engine.md": {
+      "pageVersion": "sha256:6ff861559378c9ff4dfa483189babc5df5cd86e419b8df56b3b3e257e17de147",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "8973ebf5-0a0b-4901-8701-66cb1de2ac74",
+      "gitHead": "ed05397c21ba5c64754a094774763a5b440b9b38",
+      "sourceFingerprint": "sha256:f97ec7c2e57ce679c7c309d09a13d100bdaf8001ca9067f68a76ad9219e6c5b8"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:1348a51b7cf251e74aa44f65b6f234a04d31308ec623e3e43f25816145f15f43",
+      "completedBy": "openwiki/0.7.3",
+      "completedRunId": "8973ebf5-0a0b-4901-8701-66cb1de2ac74",
+      "gitHead": "ed05397c21ba5c64754a094774763a5b440b9b38",
+      "sourceFingerprint": "sha256:f97ec7c2e57ce679c7c309d09a13d100bdaf8001ca9067f68a76ad9219e6c5b8"
+    }
+  }
+}

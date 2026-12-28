@@ -1,0 +1,45 @@
+{
+  "name": "tr-plugin-skill-manager",
+  "version": "1.2.16",
+  "type": "module",
+  "description": "Conservative skill optimization on an explicitly selected daemon node and authorized roots.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs && vitest run",
+    "prepublishOnly": "node scripts/check-release.mjs",
+    "prepack": "node --input-type=module -e \"import { bundledSkillManifest } from './src/bundled-skills.mjs'; bundledSkillManifest()\"",
+    "ssss": "ssss"
+  },
+  "devDependencies": {
+    "total-recall-brain": "3.52.45",
+    "vitest": "^4.1.10"
+  },
+  "license": "MIT",
+  "files": [
+    "cli.mjs",
+    "plugin.json",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE",
+    "auth-client.mjs",
+    "route.mjs",
+    "src/",
+    "ui/",
+    "skills/",
+    "docs/CORE_SKILL_CONSUMER.md"
+  ],
+  "exports": {
+    "./bundled-skills": "./src/bundled-skills.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@gregiteen/ssss-cli": "0.18.0",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "@ssss/cli": "npm:@gregiteen/ssss-cli@0.18.0",
+    "@gregiteen/ssss-cli": "0.18.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

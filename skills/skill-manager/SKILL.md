@@ -1,0 +1,75 @@
+---
+name: skill-manager
+description: "Conservative skill optimization on an explicitly selected daemon node and authorized roots."
+version: 1.2.16
+repo_scoped: false
+---
+
+# Skill Manager
+
+Conservative skill optimization on an explicitly selected daemon node and authorized roots.
+
+## When to Use
+
+Use the `skill-manager` Total Recall plugin (`total-recall skill-manager`) instead of ad-hoc scripts or raw commands whenever working on skill manager tasks.
+
+## Record skill requirements
+
+1. Identify the owning skill and read its current source. Record the requirement and acceptance check in the owning project's existing plan.
+2. Apply the requirement to the canonical skill through Skill Manager's agent-facing update command. Keep the source revision and any publication or projection receipt in the project tracker.
+3. Use the updated skill in a relevant task and verify the delivered revision in the task capsule. Lessons Reviewer decides where a learned directive belongs. It sends skill-specific changes to Skill Manager and saves general rules in the appropriate brain.
+
+Skill Manager owns global and repository-scoped skills, including bundled skills. A relevant global skill can be delivered in any project. A repository skill is available only in its owning repository. The repository containing a global canonical source does not determine delivery scope.
+
+Use bundled-register to review the four bundled canonical sources and bundled-register-apply with its reviewed revision. Core consumes the versioned public release projection. For a registered layered install, the shared and repository instructions carry independent revisions. Canonical updates refresh an adopted shared core while preserving the authored repository layer.
+
+## Commands
+
+```bash
+total-recall skill-manager --help
+total-recall skill-manager configure  # Select a node and authorized skill roots from a JSON configuration
+total-recall skill-manager status  # Show selection, configuration and last report
+total-recall skill-manager audit  # Inspect changed skill packages without applying changes
+total-recall skill-manager optimize  # Run configured conservative optimization on the selected node, optionally with --package <path>
+total-recall skill-manager gap  # Research a topic with --evidence <session ref> through Metaharness and record a review draft
+total-recall skill-manager route  # Suggest one skill using metadata or a configured provider and record the result
+total-recall skill-manager export <id> --scope global --json
+total-recall skill-manager update <id> --scope global --patch <file> --json
+total-recall skill-manager update-apply <id> --scope global --patch <file> --json
+total-recall skill-manager version-preview <id> --scope global --version <semver> --expected-revision <rev> --json
+total-recall skill-manager version-apply <id> --scope global --version <semver> --expected-revision <rev> --provenance <text> --json
+total-recall skill-manager discover-ide  # List skill packages in authorized IDE sources
+total-recall skill-manager ingest-ide  # Preview ingestion without writing to disk or registry
+total-recall skill-manager ingest-ide-apply --revision <preview-revision>  # Apply only the approved preview
+```
+
+`gap` links new evidence to an equivalent recent review draft when available.
+Gap research uses a verified included plan and records when a quota hold ends.
+Automatic Lesson Skill Gap requests supply the approved harness and model pairs.
+Gap research tries the next approved pair when the current one is unavailable.
+`optimize` returns the package paths, reasons, and requested actions in
+`reviewRequests`. A handled review exits successfully. Use `status` to read the
+persisted optimizer report.
+Read the returned `reviewId` in `status`. New research uses one bounded,
+read-only Metaharness turn. A linked skill package is marked for review and
+its links are left untouched.
+
+For an existing registered source, export the skill and use its `source.revision`
+as `expectedRevision` in the patch JSON. Set `provenance` to the owning project
+requirement reference. Set `before` to one unique span of authored body text and
+`after` to its replacement. Use `--scope repository --repo <absolute path>` for
+a repository-authorized source. Review the preview before applying the same
+patch. If the revision is stale, export the skill again and review the edit
+against the current text. Record the source path, saved revision and projection states with the
+requirement in the owner tracker.
+
+To bump a skill version, export the canonical skill and pass its
+`source.revision` to `version-preview`. For repository scope, also pass the
+absolute `--repo` path. Review the before and after versions and the proposed
+revision, then run `version-apply` with the same inputs and release provenance.
+The operation sets only the existing version field, or adds `metadata.version`
+when neither version field exists. Use strict SemVer. Lower precedence is
+refused and equal precedence returns `unchanged` without a write. A successful
+apply returns a receipt with its ID and provenance. Export the skill again to
+verify that receipt in `receipts`, then record the receipt ID and revision in
+the owning project tracker.
