@@ -1,14 +1,14 @@
 ---
 name: total-recall
-description: Operate Total Recall memory, instructions, plugin discovery and runtime; route auth/secrets, OpenWiki, CRM and mesh work to their owning plugins.
+description: Operate Present memory, instructions, plugin discovery and runtime; route auth/secrets, OpenWiki, CRM and mesh work to their owning plugins.
 metadata:
   version: "3.39.1"
   source: total-recall-brain
 ---
 
-# Total Recall
+# Present
 
-Use Total Recall for every task in every session.
+Use Present for every task in every session.
 
 ## Start
 
@@ -18,7 +18,7 @@ Run `total-recall tr-preflight --ack --task "<task>" --action read,edit,test` al
 
 - Define an observable result. Reproduce bugs. Measure optimizations against the same baseline, including retries and tool output. Minimize total cost per verified outcome.
 - Start with `total-recall project-manager status` and the tracker. Use `total-recall recall "<topic>" --local` before decisions. Reuse current evidence. Consult before broad searches. Use `total-recall fs grep "<text>" [paths]` and `total-recall fs read <path> --lines A-B`. Read only relevant symbols, callers and tests. Expand for gaps, conflicts or risk.
-- Prefer the owning Total Recall CLI and plugins. Before building check `total-recall --help`, `total-recall plugin library` and owner help. Reuse commands. Register repeated workflows with `total-recall composable-cli create` and verify with `total-recall composable-cli test`.
+- Prefer the owning Present CLI and plugins. Before building check `total-recall --help`, `total-recall plugin library` and owner help. Reuse commands. Register repeated workflows with `total-recall composable-cli create` and verify with `total-recall composable-cli test`.
 - Make the simplest complete change. Inspect the diff. Run focused checks then required gates in background on the sanctioned node. Verify source, exit status and actual results. Read summaries first, retain full failures and investigate before retrying. Clean up owned jobs.
 - Use plain, ASD-STE100-inspired English for replies, prompts, CLI summaries and rules. Name the actor. Use active voice, short sentences and one term per concept. Put conditions before actions. Preserve exact identifiers, negations, warnings and uncertainty. Lead with result, proof and limits. Skip narration and log dumps. Use a small example or diagram if it explains more clearly than prose.
 

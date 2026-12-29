@@ -11,7 +11,7 @@ Conservative skill optimization on an explicitly selected daemon node and author
 
 ## When to Use
 
-Use the `skill-manager` Total Recall plugin (`total-recall skill-manager`) instead of ad-hoc scripts or raw commands whenever working on skill manager tasks.
+Use the `skill-manager` Present plugin (`total-recall skill-manager`) instead of ad-hoc scripts or raw commands whenever working on skill manager tasks.
 
 ## Record skill requirements
 

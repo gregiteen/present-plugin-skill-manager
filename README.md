@@ -1,6 +1,6 @@
 # Skill Manager
 
-The Total Recall daemon watches configured skill roots and optimizes changed
+The Present daemon watches configured skill roots and optimizes changed
 packages after a short debounce. A daily sweep at 03:00 in the node's local
 time remains as a backstop. Both paths stay idle until the
 SSSS plugin record explicitly selects the current mesh node. Node identities,
@@ -138,7 +138,7 @@ read back in the `receipts` array on a later `export`.
 
 ## Quick start
 
-Run these commands with the installed Total Recall CLI. Audit skills under explicitly authorized roots.
+Run these commands with the installed Present CLI. Audit skills under explicitly authorized roots.
 
 ### First workflow
 
@@ -211,7 +211,7 @@ or network failures preserve deterministic name/description matching. A valid
 by task, repository, content, client and config hashes; failures are retried.
 The existing client's alternate endpoint is disabled because its schema differs.
 
-## Install in Total Recall
+## Install in Present
 
 Install with `total-recall plugin install <git URL of this repository>`. The installed host supplies the plugin store, mesh placement and optimizer. The current manifest does not declare a standalone application brick.
 
