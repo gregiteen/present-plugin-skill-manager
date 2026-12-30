@@ -362,7 +362,8 @@
   "runtime": {
     "modules": {
       "watch": "src/watch.mjs",
-      "task-skills": "src/task-skills.mjs"
+      "task-skills": "src/task-skills.mjs",
+      "write-guard": "src/write-guard.mjs"
     },
     "daemon": [
       "watch"

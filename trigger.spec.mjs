@@ -41,7 +41,7 @@ describe('package optimization', () => {
     const manifest = JSON.parse(fs.readFileSync(new URL('./plugin.json', import.meta.url)));
     expect(validatePluginManifest(manifest)).toMatchObject({ valid: true });
     expect(manifest.cli.subcommands.find(command => command.name === 'gap')).toMatchObject({ effect: 'write', timeout_ms: 600000 });
-    expect(manifest.runtime).toEqual({ modules: { watch: 'src/watch.mjs', 'task-skills': 'src/task-skills.mjs' }, daemon: ['watch'] });
+    expect(manifest.runtime).toEqual({ modules: { watch: 'src/watch.mjs', 'task-skills': 'src/task-skills.mjs', 'write-guard': 'src/write-guard.mjs' }, daemon: ['watch'] });
     expect(manifest.tasks).toContainEqual(expect.objectContaining({ command: 'optimize', schedule: '30 4 * * 0', placement: 'selected-node' }));
   });
   it('limits a request to one package, retains the sweep cache and retries errors', async () => {

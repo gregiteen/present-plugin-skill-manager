@@ -38,10 +38,20 @@ total-recall skill-manager update <id> --scope global --patch <file> --json
 total-recall skill-manager update-apply <id> --scope global --patch <file> --json
 total-recall skill-manager version-preview <id> --scope global --version <semver> --expected-revision <rev> --json
 total-recall skill-manager version-apply <id> --scope global --version <semver> --expected-revision <rev> --provenance <text> --json
+total-recall skill-manager root-preview <abs-root> --scope global|repository [--repo <abs-repo>]  # Preview incremental skill root enrollment
+total-recall skill-manager root-apply <abs-root> --scope global|repository [--repo <abs-repo>] --revision <rev>  # Apply reviewed skill root enrollment
+total-recall skill-manager bundled-adopt [--repo <abs-path>]  # Preview bundled skill adoption
+total-recall skill-manager bundled-adopt-apply --revision <rev> [--repo <abs-path>]  # Apply reviewed bundled skill adoption
+total-recall skill-manager bundled-project [--out <abs-dir> --revision <rev>]  # Build public Core scaffold projection
+total-recall skill-manager bundled-verify <projection-root> --revision <rev>  # Verify isolated Core scaffold projection
+total-recall skill-manager lesson-apply <receipt-id> --patch <file>  # Apply a reviewed lesson update to its scoped source
 total-recall skill-manager discover-ide  # List skill packages in authorized IDE sources
 total-recall skill-manager ingest-ide  # Preview ingestion without writing to disk or registry
 total-recall skill-manager ingest-ide-apply --revision <preview-revision>  # Apply only the approved preview
+total-recall skill-manager list|find|scan|create|remove|register|unregister|deploy|track|discover|sync|publish|generate-expert|skill-status  # Skill catalog, registration, deployment, tracking, and registry status operations
 ```
+
+Skill Manager's `write-guard` runtime module blocks direct agent file writes to any `SKILL.md` or skill package asset and redirects them to `present skill-manager` (`export` -> `update-apply` / `version-apply`).
 
 `gap` links new evidence to an equivalent recent review draft when available.
 Gap research uses a verified included plan and records when a quota hold ends.
