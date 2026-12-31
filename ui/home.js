@@ -94,12 +94,20 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   disconnectedCallback() {
-    if(typeof this._unsubScope==='function') this._unsubScope();
-    this._unsubScope=null;this.nativeSeq++;this.nativeData=null;this.nativeBusy=false;
-    if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
+    // Present's stable owner element may be reattached synchronously during
+    // a shell paint. Retain the binding and its one in-flight read in that case.
+    queueMicrotask(()=>{
+      if(this.isConnected)return;
+      this._nativeConnected=false;
+      if(typeof this._unsubScope==='function') this._unsubScope();
+      this._unsubScope=null;this.nativeSeq++;this.nativeData=null;this.nativeBusy=false;
+      if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
+    });
   }
 
   connectedCallback() {
+    if(this._nativeConnected)return;
+    this._nativeConnected=true;
     if (typeof this.hasAttribute === "function" && !this.hasAttribute("data-theme")) {
       const dark = typeof globalThis.matchMedia === "function" && globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
       this._applyTheme(this.bridge?.surface?.theme?.() || (dark ? "dark" : "light"));
@@ -122,7 +130,8 @@ export class SkillManagerHome extends HTMLElement {
     this.nativeBusy=true;this.paint();
     const current=()=>this.nativeSeq===seq&&this.host===host&&host.scope?.status==='ready'&&host.scope.key===key;
     try{
-      const d=await host.run('home-summary',['--json']);
+      if(typeof host.skillManagerSummary!=='function')throw Error('Typed owner summary unavailable');
+      const d=await host.skillManagerSummary();
       if(d?.coverage!=='selected-node-review-counts-only'||!['observed','not-observed','unconfigured','unavailable'].includes(d.state))throw Error('Invalid summary');
       if(d.state==='observed'&&(!Number.isFinite(Date.parse(d.observedAt))||!d.counts||['review','error','current','applied'].some(k=>d.counts[k]!==null&&(!Number.isSafeInteger(d.counts[k])||d.counts[k]<0))))throw Error('Invalid proof counts');
       if(current())this.nativeData=d;
@@ -139,7 +148,7 @@ export class SkillManagerHome extends HTMLElement {
 :host{display:block;padding:clamp(12px,3vw,24px);--ink:var(--ph-obj-ink,#523a51);--muted:var(--ph-muted,#735f74);--material:var(--ph-obj-bg,rgba(249,240,248,.83));--stroke:var(--ph-obj-border,rgba(131,92,130,.22));--plum:#87447e;color:var(--ink);font:14px/1.45 system-ui;overscroll-behavior:contain}
 :host([data-theme=dark]){--ink:var(--ph-obj-ink,#f4e9f2);--muted:var(--ph-muted,#c7b5c5);--material:var(--ph-obj-bg,rgba(68,59,69,.84));--stroke:var(--ph-obj-border,rgba(214,177,211,.2));--plum:#d198c9}
 *{box-sizing:border-box}main{max-width:640px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#87447e;color:#fff;font-size:23px}h1{font:500 clamp(24px,6vw,35px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}button{min-width:48px;min-height:48px;border:1px solid var(--stroke);border-radius:var(--ph-radius,14px);background:var(--material);font-size:24px;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .15s ease}button:active{transform:scale(.96)}button:disabled{opacity:.48}button:focus-visible{outline:3px solid var(--plum);outline-offset:3px}.card{background:var(--material);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:var(--ph-radius,20px);padding:20px;box-shadow:0 10px 25px rgba(83,51,81,.08);margin-bottom:12px}h2{font:500 24px Georgia,serif;margin:3px 0 13px}small,p{color:var(--muted);margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--stroke);border-radius:12px;padding:13px}.metric strong{display:block;font-size:clamp(22px,6vw,36px);letter-spacing:-.04em;overflow-wrap:anywhere}.meta{font-size:12px} @media(prefers-reduced-motion:reduce){button{transition:none}}
-</style><main><header class="top"><div class="brand"><span aria-hidden="true" class="symbol">✧</span><h1>Skills</h1></div><button aria-label="Refresh proofing" ${!ready||this.nativeBusy?'disabled':''}>↻</button></header><section class="card" aria-live="polite" aria-busy="${this.nativeBusy}"><small>Selected device</small><h2>${status}</h2><div class="grid">${card('review','Review')}${card('error','Errors')}${card('current','Current')}${card('applied','Applied')}</div><p class="meta">${d?.state==='observed'?'Last report '+escapeHtml(new Date(d.observedAt).toLocaleString()):'No verified counts yet'}</p></section><p class="meta">Read-only · Review and changes in Skill Manager CLI</p></main>`;
+</style><main><header class="top"><div class="brand"><span aria-hidden="true" class="symbol"><svg width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z"/><path d="m23 23 3 3 5-6"/></svg></span><h1>Skills</h1></div><button aria-label="Refresh proofing" ${!ready||this.nativeBusy?'disabled':''}>↻</button></header><section class="card" aria-live="polite" aria-busy="${this.nativeBusy}"><small>Selected device</small><h2>${status}</h2><div class="grid">${card('review','Review')}${card('error','Errors')}${card('current','Current')}${card('applied','Applied')}</div><p class="meta">${d?.state==='observed'?'Last report '+escapeHtml(new Date(d.observedAt).toLocaleString()):'No verified counts yet'}</p></section><p class="meta">Read-only · Review and changes in Skill Manager CLI</p></main>`;
     this.shadowRoot.querySelector('button')?.addEventListener('click',()=>this.readNative());
   }
   async readAll() {

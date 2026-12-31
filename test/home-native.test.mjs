@@ -27,14 +27,14 @@ test('native CLI enforces exact arguments and physical selected node',async()=>{
 });
 test('native Home waits, suppresses legacy actions and stale results',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
- assert.deepEqual(manifest.native_home_reads,['home-summary']);assert.equal(manifest.ui.elements.find(e=>e.id===manifest.ui.home).props.host.required,true);
+ assert.deepEqual(manifest.native_home_reads,[]);assert.equal(manifest.ui.elements.find(e=>e.id===manifest.ui.home).props.host.required,true);
  const card=new SkillManagerHome(),calls=[];let resolve,listener,scope={status:'resolving',key:'old'};
- card.host={get scope(){return scope},onScopeChange(fn){listener=fn;return()=>{}},run(op,args){calls.push([op,args]);return new Promise(r=>resolve=r)}};
+ card.host={get scope(){return scope},onScopeChange(fn){listener=fn;return()=>{}},skillManagerSummary(){calls.push(['typed-summary']);return new Promise(r=>resolve=r)}};
  await card.readAll();assert.equal(calls.length,0);
  scope={status:'ready',key:'old'};listener();const pending=card.readAll();
  for (const action of [()=>card.runAudit(),()=>card.runOptimize(),()=>card.runRoute('private'),()=>card.runIngestion('ingest-ide-apply')])await action();
  await assert.rejects(card.readReport('audit'),/Only selected-device/);assert.equal(calls.length,1);
  scope={status:'ready',key:'new'};listener();resolve(nativeSkillSummary(record,true));await pending;assert.equal(card.nativeData,null);
  const next=card.readAll();resolve(nativeSkillSummary({...record,optimizer_report:{at,counts:{review:7}}},true));await next;assert.equal(card.nativeData.counts.review,7);
- assert.deepEqual(calls.map(x=>x[0]),['home-summary','home-summary']);
+ assert.deepEqual(calls.map(x=>x[0]),['typed-summary','typed-summary']);
 });

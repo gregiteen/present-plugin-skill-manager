@@ -62,3 +62,6 @@ One proof note represents one owner workflow. Display counts with their run poli
 ## Do's and Don'ts
 
 Read status on mount. Audit and preview on demand. Show what the owner returned, including unavailable results, abstention and collisions.
+
+### Native proofing owner contract
+Scoped Home now requests only the typed skillManagerSummary callback. The browser never dispatches generic CLI operations for this owner; terminal CLI home-summary remains exact, selected-node and read-only. The fixed signed owner endpoint must validate local/global scope and current owner receipt, exposing only projected proofing counts. This release declares no generic native Home reads. The plum sparkle/check logo belongs to this owner, with existing brand color and shared glass controls. No automatic optimization, model, provider, route, or registration action.

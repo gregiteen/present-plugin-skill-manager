@@ -1,7 +1,7 @@
 {
   "id": "skill-manager",
   "name": "Skill Manager",
-  "version": "1.2.16",
+  "version": "1.2.17",
   "description": "Conservative skill optimization on an explicitly selected daemon node and authorized roots.",
   "reuse": {
     "commands": [
@@ -376,7 +376,7 @@
       "watch"
     ]
   },
-  "native_home_reads":["home-summary"],
+  "native_home_reads": [],
   "ui": {
     "home": "proofing",
     "design_tokens": "DESIGN.md",
@@ -416,6 +416,7 @@
   },
   "branding": {
     "name": "Skill Manager",
+    "logo": "ui/logo.svg",
     "color": "#86198f",
     "accent": "#e879f9",
     "font": "inter"

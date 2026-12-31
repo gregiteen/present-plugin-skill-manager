@@ -1,7 +1,7 @@
 ---
 name: skill-manager
 description: "Conservative skill optimization on an explicitly selected daemon node and authorized roots."
-version: 1.2.16
+version: 1.2.17
 repo_scoped: false
 ---
 
@@ -84,3 +84,6 @@ refused and equal precedence returns `unchanged` without a write. A successful
 apply returns a receipt with its ID and provenance. Export the skill again to
 verify that receipt in `receipts`, then record the receipt ID and revision in
 the owning project tracker.
+
+### Native proofing owner contract
+Scoped Home now requests only the typed skillManagerSummary callback. The browser never dispatches generic CLI operations for this owner; terminal CLI home-summary remains exact, selected-node and read-only. The fixed signed owner endpoint must validate local/global scope and current owner receipt, exposing only projected proofing counts. This release declares no generic native Home reads. The plum sparkle/check logo belongs to this owner, with existing brand color and shared glass controls. No automatic optimization, model, provider, route, or registration action.

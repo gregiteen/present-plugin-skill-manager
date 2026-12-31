@@ -11,18 +11,18 @@ const {chromium}=createRequire(join(resolve(core),'package.json'))('playwright')
 const {validateOperation}=await import(pathToFileURL(join(resolve(home),'scoped-bridge.mjs')));
 const manifest=JSON.parse(await readFile(new URL('../plugin.json',import.meta.url),'utf8'));
 const plugin={valid:true,id:'skill-manager',manifest};
-for(const cmd of manifest.cli.subcommands)if(cmd.name!=='home-summary')assert.throws(()=>validateOperation(plugin,cmd.name,[]));
+for(const cmd of manifest.cli.subcommands)assert.throws(()=>validateOperation(plugin,cmd.name,[]));
 assert.throws(()=>validateOperation(plugin,'home-summary',['--repo','/private']));
 assert.throws(()=>validateOperation(plugin,'home-summary',['/private']));
-const sources={'/home.js':await readFile(new URL('../ui/home.js',import.meta.url),'utf8'),'/bridge.js':await readFile(join(resolve(home),'ui/scoped-host.js'),'utf8')};
-const browser=await chromium.launch({headless:true});
+const sources={'/home.js':await readFile(new URL('../ui/home.js',import.meta.url),'utf8'),'/bridge.js':await readFile(join(resolve(home),'ui/scoped-host.js'),'utf8'),'/skill-proofing.js':await readFile(join(resolve(home),'ui/skill-proofing.js'),'utf8')};
+const browser=await chromium.launch({headless:true,...(process.env.PRESENT_QA_CHROME?{channel:'chrome'}:{})});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}}),calls=[];
  let seq=0,first=true,resolveOld;
  await page.exposeFunction('scopedRequest',async(path,init)=>{
   const body=init.body;
-  if(path==='/api/present-home/scope'){seq++;return {scopeKey:String(seq),scope:{node:{name:'Fixture'},workspace:{id:'fixture'},account:'private-fixture'}};}
-  assert.equal(path,'/api/present-home/plugin-read');assert.equal(body.plugin,'skill-manager');assert.equal(body.operation,'home-summary');validateOperation(plugin,body.operation,body.args);
+  if(path==='/api/present-home/scope'){seq++;return {scopeKey:String(seq),scope:{node:{id:body.scope.node||'fixture-local',name:'Fixture',local:true,online:true},workspace:{id:'global'},account:'private-fixture'}};}
+  assert.equal(path,'/api/present-home/skill-summary');assert.deepEqual(Object.keys(body),['scope']);assert.equal(body.scope.workspace,'global');
   calls.push(body);const key=String(seq);if(first){first=false;await new Promise(r=>resolveOld=r);}
   const result=nativeSkillSummary({optimizer_config:{roots:[{path:'/private/fixture'}]},optimizer_report:{at:new Date().toISOString(),counts:{review:key==='1'?11:77,error:2,current:3},results:[{path:'/private/fixture'}]}},true);
   return {scopeKey:key,result};
@@ -41,7 +41,7 @@ try{
  await page.getByRole('button',{name:'Refresh proofing'}).click();await page.getByText('77',{exact:true}).waitFor();
  for(const width of [390,1440]){await page.setViewportSize({width,height:844});assert.ok(await page.locator('tr-skill-manager-proofing').evaluate(e=>e.scrollWidth<=e.clientWidth+2));}
  assert.equal(await page.getByRole('button').count(),1);
- assert.ok(calls.every(c=>c.operation==='home-summary'&&c.args.length===0&&c.scope.node));
+ assert.ok(calls.every(c=>c.scope.workspace==='global'&&c.scope.node&&Object.keys(c).length===1));
  assert.ok(!(await page.locator('tr-skill-manager-proofing').evaluate(e=>e.shadowRoot.textContent)).includes('/private/fixture'));
  console.log(JSON.stringify({ok:true,viewports:[390,1440],actualScopedHost:true,actualValidator:true,syntheticOwnerResponses:true,staleScopeDiscarded:true,onlyRefresh:true,calls:calls.length}));
 }finally{await browser.close()}
