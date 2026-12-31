@@ -56,6 +56,10 @@ export class SkillManagerHome extends HTMLElement {
     this.routeQuery = '';
     this.lastAttempt = null;
     this.actionMessage = null;
+    this.nativeData = null;
+    this.nativeBusy = false;
+    this.nativeSeq = 0;
+    this._unsubScope = null;
   }
 
   get screens() {
@@ -76,16 +80,22 @@ export class SkillManagerHome extends HTMLElement {
   get host() { return this.bridge; }
   set host(value) {
     if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
+    if (typeof this._unsubScope === 'function') this._unsubScope();
+    this._unsubScope=null;this.nativeSeq++;this.nativeData=null;this.nativeBusy=false;
+    this.statusData=null;this.auditData=null;this.routeData=null;this.ingestionData=null;this.pendingIngest=false;this.actionMessage=null;
     this.bridge = value;
+    this.bindNativeScope();
     const initial = value?.surface?.theme?.();
     if (initial) this._applyTheme(initial);
     if (typeof value?.surface?.onThemeChange === "function") {
       this._unsubTheme = value.surface.onThemeChange(next => this._applyTheme(next));
     }
-    if (this.isConnected && value?.run) void this.readAll();
+    if (this.isConnected && value?.run) {this.renderHome();void this.readAll();}
   }
 
   disconnectedCallback() {
+    if(typeof this._unsubScope==='function') this._unsubScope();
+    this._unsubScope=null;this.nativeSeq++;this.nativeData=null;this.nativeBusy=false;
     if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
   }
 
@@ -97,11 +107,43 @@ export class SkillManagerHome extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: 'open' });
     }
+    this.bindNativeScope();
     this.renderHome();
     this.readAll();
   }
 
+  isScoped(){return !!this.host&&('scope' in this.host);}
+  bindNativeScope(){
+    if(this.isScoped()&&!this._unsubScope&&typeof this.host.onScopeChange==='function')this._unsubScope=this.host.onScopeChange(()=>{this.nativeSeq++;this.nativeData=null;this.nativeBusy=false;this.paint();if(this.isConnected)void this.readNative();});
+  }
+  async readNative(){
+    if(!this.isScoped()||this.host.scope?.status!=='ready'||this.nativeBusy)return;
+    const host=this.host,key=host.scope.key,seq=++this.nativeSeq;
+    this.nativeBusy=true;this.paint();
+    const current=()=>this.nativeSeq===seq&&this.host===host&&host.scope?.status==='ready'&&host.scope.key===key;
+    try{
+      const d=await host.run('home-summary',['--json']);
+      if(d?.coverage!=='selected-node-review-counts-only'||!['observed','not-observed','unconfigured','unavailable'].includes(d.state))throw Error('Invalid summary');
+      if(d.state==='observed'&&(!Number.isFinite(Date.parse(d.observedAt))||!d.counts||['review','error','current','applied'].some(k=>d.counts[k]!==null&&(!Number.isSafeInteger(d.counts[k])||d.counts[k]<0))))throw Error('Invalid proof counts');
+      if(current())this.nativeData=d;
+    }catch{if(current())this.nativeData={state:'unavailable'};}
+    finally{if(this.nativeSeq===seq){this.nativeBusy=false;this.paint();}}
+  }
+  renderNative(){
+    if(!this.shadowRoot)return;
+    const ready=this.host?.scope?.status==='ready',d=this.nativeData;
+    const count=k=>d?.state==='observed'&&Number.isSafeInteger(d.counts?.[k])&&d.counts[k]>=0?String(d.counts[k]):'—';
+    const status=!ready?'Device unavailable':this.nativeBusy?'Reading…':d?.state==='observed'?'Proofing report':d?.state==='unconfigured'?'Not configured':d?.state==='unavailable'?'Not on selected node':'No report observed';
+    const card=(k,label)=>'<div class="metric"><small>'+label+'</small><strong>'+count(k)+'</strong></div>';
+    this.shadowRoot.innerHTML=`<style>
+:host{display:block;padding:clamp(12px,3vw,24px);--ink:var(--ph-obj-ink,#523a51);--muted:var(--ph-muted,#735f74);--material:var(--ph-obj-bg,rgba(249,240,248,.83));--stroke:var(--ph-obj-border,rgba(131,92,130,.22));--plum:#87447e;color:var(--ink);font:14px/1.45 system-ui;overscroll-behavior:contain}
+:host([data-theme=dark]){--ink:var(--ph-obj-ink,#f4e9f2);--muted:var(--ph-muted,#c7b5c5);--material:var(--ph-obj-bg,rgba(68,59,69,.84));--stroke:var(--ph-obj-border,rgba(214,177,211,.2));--plum:#d198c9}
+*{box-sizing:border-box}main{max-width:640px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#87447e;color:#fff;font-size:23px}h1{font:500 clamp(24px,6vw,35px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0}button{min-width:48px;min-height:48px;border:1px solid var(--stroke);border-radius:var(--ph-radius,14px);background:var(--material);font-size:24px;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .15s ease}button:active{transform:scale(.96)}button:disabled{opacity:.48}button:focus-visible{outline:3px solid var(--plum);outline-offset:3px}.card{background:var(--material);backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:var(--ph-radius,20px);padding:20px;box-shadow:0 10px 25px rgba(83,51,81,.08);margin-bottom:12px}h2{font:500 24px Georgia,serif;margin:3px 0 13px}small,p{color:var(--muted);margin:4px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--stroke);border-radius:12px;padding:13px}.metric strong{display:block;font-size:clamp(22px,6vw,36px);letter-spacing:-.04em;overflow-wrap:anywhere}.meta{font-size:12px} @media(prefers-reduced-motion:reduce){button{transition:none}}
+</style><main><header class="top"><div class="brand"><span aria-hidden="true" class="symbol">✧</span><h1>Skills</h1></div><button aria-label="Refresh proofing" ${!ready||this.nativeBusy?'disabled':''}>↻</button></header><section class="card" aria-live="polite" aria-busy="${this.nativeBusy}"><small>Selected device</small><h2>${status}</h2><div class="grid">${card('review','Review')}${card('error','Errors')}${card('current','Current')}${card('applied','Applied')}</div><p class="meta">${d?.state==='observed'?'Last report '+escapeHtml(new Date(d.observedAt).toLocaleString()):'No verified counts yet'}</p></section><p class="meta">Read-only · Review and changes in Skill Manager CLI</p></main>`;
+    this.shadowRoot.querySelector('button')?.addEventListener('click',()=>this.readNative());
+  }
   async readAll() {
+    if(this.isScoped())return this.readNative();
     this.lastAttempt = new Date().toISOString();
     if (!this.host?.run) {
       this.paint();
@@ -124,7 +166,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   async runAudit() {
-    if (!this.host?.run) return;
+    if (this.isScoped()||!this.host?.run) return;
     this.busy = true;
     this.actionMessage = null;
     this.paint();
@@ -143,7 +185,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   async runOptimize() {
-    if (!this.host?.run) return;
+    if (this.isScoped()||!this.host?.run) return;
     this.busy = true;
     this.actionMessage = null;
     this.paint();
@@ -162,6 +204,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   async readReport(operation) {
+    if(this.isScoped())throw Error('Only selected-device proofing is allowed in native Home');
     try {
       return ownerResult(await this.host.run(operation, ['--json']));
     } catch (error) {
@@ -175,7 +218,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   async runRoute(query) {
-    if (!this.host?.run || !query) return;
+    if (this.isScoped()||!this.host?.run || !query) return;
     this.busy = true;
     this.actionMessage = null;
     this.paint();
@@ -226,6 +269,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   renderHome() {
+    if(this.isScoped())return this.renderNative();
     const root = this.shadowRoot;
     if (!root) return;
 
@@ -620,6 +664,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   paint() {
+    if(this.isScoped())return this.renderNative();
     const root = this.shadowRoot;
     if (!root) return;
 
@@ -928,7 +973,7 @@ export class SkillManagerHome extends HTMLElement {
   }
 
   async runIngestion(command) {
-    if (!this.host?.run || this.busy) return;
+    if (this.isScoped()||!this.host?.run || this.busy) return;
     const args = command === 'ingest-ide-apply' ? ['--revision', this.ingestionData?.revision, '--json'] : ['--json'];
     this.pendingIngest = false;
     this.busy = true;

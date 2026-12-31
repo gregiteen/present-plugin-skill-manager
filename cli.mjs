@@ -207,9 +207,18 @@ export async function inspect(config, previous, api, { apply = false, cleanupLeg
     counts: results.reduce((counts, result) => ({ ...counts, [result.status]: (counts[result.status] || 0) + 1 }), {}) };
 }
 
+// Minimized, selected-node-only view for the native Home. Never expose authorized
+// root paths, package rows, optimizer gaps, revisions or provider configuration.
+export function nativeSkillSummary(record, selectedNode) {
+  const report = record?.optimizer_report;
+  const state = !record?.optimizer_config ? 'unconfigured' : !selectedNode ? 'unavailable' : !report?.counts || !Number.isFinite(Date.parse(report.at)) ? 'not-observed' : 'observed';
+  const keys = ['review', 'error', 'current', 'applied'];
+  const counts = state === 'observed' ? Object.fromEntries(keys.map(key=>[key,Number.isSafeInteger(report.counts[key]??0)&&(report.counts[key]??0)>=0?(report.counts[key]??0):null])) : null;
+  return {coverage:'selected-node-review-counts-only',state,observedAt:state==='observed'?new Date(report.at).toISOString():null,counts};
+}
 export async function runOperation(argv, dependencies = {}) {
   if (argv.includes('--help') || argv.includes('-h')) {
-    console.log('Usage: total-recall skill-manager <configure|status|audit|optimize|gap|route|discover-ide|ingest-ide|ingest-ide-apply|export|update|update-apply|version-preview|version-apply|bundled-register|bundled-register-apply|bundled-adopt|bundled-adopt-apply|bundled-project|bundled-verify|lesson-apply> [--json]');
+    console.log('Usage: total-recall skill-manager <configure|status|home-summary|audit|optimize|gap|route|discover-ide|ingest-ide|ingest-ide-apply|export|update|update-apply|version-preview|version-apply|bundled-register|bundled-register-apply|bundled-adopt|bundled-adopt-apply|bundled-project|bundled-verify|lesson-apply> [--json]');
     console.log('configure <file>: authorize roots/node explicitly; status: report configuration and previous results; audit: inspect authorized skills; optimize: apply only authorized changes; route: typed decision routing.');
     console.log('root-preview <absolute root> --scope global|repository [--repo <absolute root>]; root-apply with the same arguments plus --revision <reviewed revision>. Preserve all existing settings.');
     console.log('discover-ide and ingest-ide read authorized sources. ingest-ide-apply --revision <preview revision> copies and registers only the approved skills on the selected node.');
@@ -273,6 +282,13 @@ export async function runOperation(argv, dependencies = {}) {
     }
     await store.patchPluginRecord(plugin, { optimizer_config: config, task_nodes: { ...record?.task_nodes, optimize: config.node } });
     console.log(JSON.stringify({ configured: true, ...config }));
+    return;
+  }
+  if (command === 'home-summary') {
+    if (argv.length !== 4) throw new Error('Usage: present skill-manager home-summary [--json]');
+    let selectedNode=false;
+    if(record?.optimizer_config){try {const self=await readSelectedNodeIdentity(mesh,load,dependencies.warmMeshStatus);selectedNode=taskRunsOnNode({command:'optimize',placement:'selected-node'},record,self);}catch{}}
+    console.log(JSON.stringify(nativeSkillSummary(record,selectedNode)));
     return;
   }
   if (command === 'status') {

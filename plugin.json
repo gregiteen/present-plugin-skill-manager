@@ -55,6 +55,13 @@
         "effect": "read"
       },
       {
+        "name": "home-summary",
+        "description": "Read selected-node proofing counts only; no package rows, paths or configuration",
+        "effect": "read",
+        "output":"json",
+        "args":[]
+      },
+      {
         "name": "audit",
         "description": "Inspect changed skill packages without applying changes",
         "effect": "read"
@@ -369,6 +376,7 @@
       "watch"
     ]
   },
+  "native_home_reads":["home-summary"],
   "ui": {
     "home": "proofing",
     "design_tokens": "DESIGN.md",
@@ -378,7 +386,8 @@
         "kind": "panel",
         "tag": "tr-skill-manager-proofing",
         "module": "ui/home.js",
-        "description": "Skill proofing desk with scope, audit, routing and IDE ingestion"
+        "description": "Skill proofing desk with scope, audit, routing and IDE ingestion",
+        "props":{"host":{"type":"object","required":true}}
       }
     ]
   },

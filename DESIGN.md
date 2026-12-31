@@ -31,6 +31,8 @@ components:
 
 ## Overview
 
+Native Present Home retains the plum editorial identity with a compact serif title, soft glass cards and one 48px refresh icon. Four aggregate proofing counts show the selected node's last observed report; absent evidence remains unknown. Native Home never embeds paths, route prompts, optimizer or ingestion controls. The standalone owner retains its explicit workflows.
+
 The desk makes authority visible before package work. Place the selected node and authorized roots next to the last evidence. Keep discovery, preview and application distinct.
 
 ## Colors

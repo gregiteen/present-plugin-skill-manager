@@ -29,6 +29,7 @@ Use bundled-register to review the four bundled canonical sources and bundled-re
 total-recall skill-manager --help
 total-recall skill-manager configure  # Select a node and authorized skill roots from a JSON configuration
 total-recall skill-manager status  # Show selection, configuration and last report
+present skill-manager home-summary --json  # Selected-node aggregate proofing counts; no paths or package rows
 total-recall skill-manager audit  # Inspect changed skill packages without applying changes
 total-recall skill-manager optimize  # Run configured conservative optimization on the selected node, optionally with --package <path>
 total-recall skill-manager gap  # Research a topic with --evidence <session ref> through Metaharness and record a review draft
