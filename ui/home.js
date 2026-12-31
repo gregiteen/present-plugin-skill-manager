@@ -68,10 +68,32 @@ export class SkillManagerHome extends HTMLElement {
     ];
   }
 
+  _applyTheme(theme) {
+    const mode = (typeof theme === "object" ? (theme?.darkMode ? "dark" : "light") : theme) === "dark" ? "dark" : "light";
+    if (typeof this.setAttribute === "function") this.setAttribute("data-theme", mode);
+  }
+
   get host() { return this.bridge; }
-  set host(value) { this.bridge = value; if (this.isConnected && value?.run) void this.readAll(); }
+  set host(value) {
+    if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
+    this.bridge = value;
+    const initial = value?.surface?.theme?.();
+    if (initial) this._applyTheme(initial);
+    if (typeof value?.surface?.onThemeChange === "function") {
+      this._unsubTheme = value.surface.onThemeChange(next => this._applyTheme(next));
+    }
+    if (this.isConnected && value?.run) void this.readAll();
+  }
+
+  disconnectedCallback() {
+    if (typeof this._unsubTheme === "function") { try { this._unsubTheme(); } catch {} this._unsubTheme = null; }
+  }
 
   connectedCallback() {
+    if (typeof this.hasAttribute === "function" && !this.hasAttribute("data-theme")) {
+      const dark = typeof globalThis.matchMedia === "function" && globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+      this._applyTheme(this.bridge?.surface?.theme?.() || (dark ? "dark" : "light"));
+    }
     if (!this.shadowRoot) {
       this.attachShadow({ mode: 'open' });
     }
@@ -210,12 +232,13 @@ export class SkillManagerHome extends HTMLElement {
     root.innerHTML = `
       <style>
         :host {
+          overscroll-behavior: contain;
           display: block;
-          font-family: var(--typography-body-font-family, system-ui, sans-serif);
-          color: var(--color-text, #fdf4ff);
+          font-family: var(--ph-font-sans, var(--typography-body-font-family, system-ui, sans-serif));
+          color: var(--ph-obj-ink, var(--color-text, #fdf4ff));
           background: var(--face-surface, #180b1e);
           border: 1px solid var(--face-border, #3b124d);
-          border-radius: 8px;
+          border-radius: var(--ph-radius, 8px);
           padding: 16px;
           box-sizing: border-box;
           line-height: 1.4;
@@ -223,12 +246,12 @@ export class SkillManagerHome extends HTMLElement {
           --face-primary: var(--color-primary, #86198f);
           --face-primary-bg: rgba(134, 25, 143, 0.15);
           --face-accent: var(--color-accent, #e879f9);
-          --face-surface: var(--color-background, #180b1e);
-          --face-surface-subtle: var(--color-surface, #241030);
-          --face-border: var(--color-border, #3b124d);
+          --face-surface: var(--ph-stage-bg, var(--color-background, #180b1e));
+          --face-surface-subtle: var(--ph-obj-bg, var(--color-surface, #241030));
+          --face-border: var(--ph-obj-border, var(--color-border, #3b124d));
           --face-border-active: #701a75;
-          --face-text-default: #fdf4ff;
-          --face-muted: #a28da7;
+          --face-text-default: var(--ph-obj-ink, #fdf4ff);
+          --face-muted: var(--ph-obj-muted, #a28da7);
           --face-ok: #059669;
           --face-ok-bg: rgba(5, 150, 105, 0.15);
           --face-warn: #d97706;
