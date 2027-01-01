@@ -105,6 +105,12 @@ See [evals](evals/README.md).
 
 ---
 
+## Shared installation & live-checkout linking
+
+Install every plugin once in the machine's global brain and link live source checkouts directly (`present plugin install <checkout> --link`); never link to a frozen `plugin-releases` snapshot (which `plugin update` skips and core contract changes invalidate) and never maintain per-repository plugin copies (`present plugin copies [--apply]`). Toggle per-repository activation through `plugin_record` overlays (`present plugin on|off <id>`) while preserving each repository's own registered project brain.
+
+---
+
 ## References
 
 - [Surfaces](references/surfaces.md) — every surface and its exact manifest fields.

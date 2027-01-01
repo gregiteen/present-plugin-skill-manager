@@ -85,5 +85,11 @@ apply returns a receipt with its ID and provenance. Export the skill again to
 verify that receipt in `receipts`, then record the receipt ID and revision in
 the owning project tracker.
 
+## Curation suite, CLI undo & rule-to-skill folding
+
+- **Scoped curation suite per plugin and repository:** Every plugin and active repository operates a scoped curation suite—CLI Curator (`composable-cli`, owned by Lesson Review and scheduled via `automations`), Skill Curator (`skill-manager`), Rule/Memory Curator (Lesson Review + `system-curator`), Project Coordinator (`project-manager`), Docs Curator (`openwiki`), and Failure/Alert Curator (`meta-harness learn` + `operator-alerts`).
+- **Versioned, benchmarked, undoable CLI curation:** All CLI Curator and `composable-cli` mutations (`create`, `update`, `remove`/prune, `promote`, `migrate`, bundle `sync`) maintain a versioned diff changelog, benchmark workload efficiency before and after changes (recording command version, node, method, sample size, and metrics), support transactional undo that restores prior versions, and sync/reload across reachable Mesh nodes and preflight CLI indexes.
+- **Cohesive rule-to-skill folding & no re-ack on in-capsule edits:** When a rule is routed to a skill, read the skill, classify the rule as already covered, contradicting, or new, rewrite the affected section cohesively into one document, and archive the rule as `written:<skill>` (never append raw rule text or silently pick a winner on contradictions). Editing a skill already loaded in the active session capsule never requires a preflight re-ack.
+
 ### Native proofing owner contract
 Scoped Home now requests only the typed skillManagerSummary callback. The browser never dispatches generic CLI operations for this owner; terminal CLI home-summary remains exact, selected-node and read-only. The fixed signed owner endpoint must validate local/global scope and current owner receipt, exposing only projected proofing counts. This release declares no generic native Home reads. The plum sparkle/check logo belongs to this owner, with existing brand color and shared glass controls. No automatic optimization, model, provider, route, or registration action.
