@@ -35,47 +35,152 @@
         "name": "configure",
         "description": "Select a node and authorized skill roots from a JSON configuration",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Select a node and authorized skill roots from a JSON configuration.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager configure",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager configure --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "root-preview",
         "description": "Preview exact skill root enrollment without replacing existing configuration",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Preview exact skill root enrollment without replacing existing configuration.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager root-preview",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager root-preview --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "root-apply",
         "description": "Apply a revision-reviewed skill root enrollment, preserving configuration",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Apply a revision-reviewed skill root enrollment, preserving configuration.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager root-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager root-apply --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "status",
         "description": "Show selection, configuration and last report",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Show selection, configuration and last report.",
+        "returns": {
+          "ok": "boolean",
+          "status": "skill-manager readiness and capability state",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager status --json"
+        ],
+        "next_commands": [
+          "present skill-manager root-preview --json",
+          "present skill-manager home-summary --json"
+        ]
       },
       {
         "name": "home-summary",
         "description": "Read selected-node proofing counts only; no package rows, paths or configuration",
         "effect": "read",
-        "output":"json",
-        "args":[]
+        "output": "json",
+        "args": [],
+        "when_to_use": "Read selected-node proofing counts only; no package rows, paths or configuration.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager home-summary",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager home-summary --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "audit",
         "description": "Inspect changed skill packages without applying changes",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Inspect changed skill packages without applying changes.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager audit",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager audit --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "optimize",
         "description": "Run configured conservative optimization on the selected node, optionally with --package <path>",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Run configured conservative optimization on the selected node, optionally with --package <path>.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager optimize",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager optimize --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "gap",
         "description": "Research a topic with --evidence <session ref> and optional --lesson-models <JSON pairs>, then record a review draft",
         "effect": "write",
-        "timeout_ms": 600000
+        "timeout_ms": 600000,
+        "when_to_use": "Research a topic with --evidence <session ref> and optional --lesson-models <JSON pairs>, then record a review draft.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager gap",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager gap --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "route",
@@ -83,17 +188,56 @@
         "effect": "write",
         "terminal_only_args": [
           "--repo"
+        ],
+        "when_to_use": "Suggest one skill using metadata or a configured provider and record the result.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager route",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager route --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
         ]
       },
       {
         "name": "discover-ide",
         "description": "List skill packages in authorized IDE sources",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "List skill packages in authorized IDE sources.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager discover-ide",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager discover-ide --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "ingest-ide",
         "description": "Preview ingestion without writing to disk or registry",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Preview ingestion without writing to disk or registry.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager ingest-ide",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager ingest-ide --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "ingest-ide-apply",
@@ -108,25 +252,77 @@
             "required": true
           }
         ],
-        "timeout_ms": 300000
+        "timeout_ms": 300000,
+        "when_to_use": "Copy and register IDE skills from the approved preview revision on the selected node.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager ingest-ide-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager ingest-ide-apply --revision <revision> --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "export",
         "description": "Read the registered canonical skill entrypoint, package revision, and recorded projections",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Read the registered canonical skill entrypoint, package revision, and recorded projections.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager export",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager export --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "update",
         "description": "Preview an authored edit against the expected revision of a registered canonical skill",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Preview an authored edit against the expected revision of a registered canonical skill.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager update",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager update --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "update-apply",
         "description": "Save an exact authored edit to the registered canonical skill after checking its expected revision",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Save an exact authored edit to the registered canonical skill after checking its expected revision.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager update-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager update-apply --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "version-preview",
@@ -178,6 +374,19 @@
             "type": "string",
             "flag": "--provenance"
           }
+        ],
+        "when_to_use": "Preview a skill version bump (metadata.version or top-level version) with its resulting revision and refusal reasons.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager version-preview",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager version-preview <id> --scope <scope> --version <version> --expected-revision <expectedRevision> --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
         ]
       },
       {
@@ -231,129 +440,441 @@
             "flag": "--provenance",
             "required": true
           }
+        ],
+        "when_to_use": "Save only a skill version bump after checking the expected revision and recording provenance.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager version-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager version-apply <id> --scope <scope> --version <version> --expected-revision <expectedRevision> --provenance <provenance> --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
         ]
       },
       {
         "name": "bundled-register",
         "description": "Preview native registry registration of the four Skill Manager bundled sources",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Preview native registry registration of the four Skill Manager bundled sources.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-register",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager bundled-register --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "bundled-register-apply",
         "description": "Apply a reviewed bundled-source registration and preserve existing installed skill records",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Apply a reviewed bundled-source registration and preserve existing installed skill records.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-register-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager bundled-register-apply --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "bundled-adopt",
         "description": "Preview existing bundled installations eligible for layered adoption and explain refused targets",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Preview existing bundled installations eligible for layered adoption and explain refused targets.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-adopt",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager bundled-adopt --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "bundled-adopt-apply",
         "description": "Apply a revision-checked bundled adoption plan and preserve repository wrappers",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Apply a revision-checked bundled adoption plan and preserve repository wrappers.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-adopt-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager bundled-adopt-apply --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "bundled-project",
         "description": "Describe the public Core scaffold projection or build it into a new local directory",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Describe the public Core scaffold projection or build it into a new local directory.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-project",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager bundled-project --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "bundled-verify",
         "description": "Verify an isolated Core scaffold projection against the pinned owner revision",
         "effect": "read",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Verify an isolated Core scaffold projection against the pinned owner revision.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager bundled-verify",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager bundled-verify --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "lesson-apply",
         "description": "Apply a reviewed lesson placement through the same revision and scope checks as an agent edit",
         "effect": "write",
-        "terminal_only": true
+        "terminal_only": true,
+        "when_to_use": "Apply a reviewed lesson placement through the same revision and scope checks as an agent edit.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager lesson-apply",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager lesson-apply --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "list",
         "description": "List installed skills from the selected brain",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "List installed skills from the selected brain.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager list",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager list --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "find",
         "description": "Search the skills.sh registry for a skill",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Search the skills.sh registry for a skill.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager find",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager find --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "scan",
         "description": "Security audit an installed skill directory",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Security audit an installed skill directory.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager scan",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager scan --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "create",
         "description": "Scaffold a new skill folder in the selected brain",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Scaffold a new skill folder in the selected brain.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager create",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager create --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "install",
         "description": "Download a skill from skills.sh, scan and register it",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Download a skill from skills.sh, scan and register it.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager install",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager install --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "remove",
         "description": "Remove a skill from the selected brain",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Remove a skill from the selected brain.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager remove",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager remove --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "register",
         "description": "Register a skill in the global catalog from a path or name",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Register a skill in the global catalog from a path or name.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager register",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager register --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "unregister",
         "description": "Remove a catalog entry without deleting its copies",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Remove a catalog entry without deleting its copies.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager unregister",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager unregister --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "deploy",
         "description": "Copy a registered skill into a repository brain and record the install",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Copy a registered skill into a repository brain and record the install.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager deploy",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager deploy --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "registry",
         "description": "List catalog entries in the skills registry",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "List catalog entries in the skills registry.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager registry",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager registry --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "track",
         "description": "Track a local repository: discover and register its skills",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Track a local repository: discover and register its skills.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager track",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager track --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "discover",
         "description": "Scan tracked or given repositories for skills",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Scan tracked or given repositories for skills.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager discover",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager discover --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "sync",
         "description": "Sync skills between the registry and install map",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Sync skills between the registry and install map.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager sync",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager sync --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "publish",
         "description": "Publish and share a skill to the skills.sh registry",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Publish and share a skill to the skills.sh registry.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager publish",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager publish --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "generate-expert",
         "description": "Generate a repo-expert SKILL.md for a repository",
-        "effect": "write"
+        "effect": "write",
+        "when_to_use": "Generate a repo-expert SKILL.md for a repository.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager generate-expert",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": true,
+        "examples": [
+          "present skill-manager generate-expert --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       },
       {
         "name": "skill-status",
         "description": "Registry status: installs, drift and verification for a skill",
-        "effect": "read"
+        "effect": "read",
+        "when_to_use": "Registry status: installs, drift and verification for a skill.",
+        "returns": {
+          "ok": "boolean",
+          "result": "json payload for skill-manager skill-status",
+          "meta": "owner, effect, duration_ms, warnings, and next_commands"
+        },
+        "mutates_ssss": false,
+        "examples": [
+          "present skill-manager skill-status --json"
+        ],
+        "next_commands": [
+          "present skill-manager status --json"
+        ]
       }
     ]
   },
@@ -387,7 +908,12 @@
         "tag": "tr-skill-manager-proofing",
         "module": "ui/home.js",
         "description": "Skill proofing desk with scope, audit, routing and IDE ingestion",
-        "props":{"host":{"type":"object","required":true}}
+        "props": {
+          "host": {
+            "type": "object",
+            "required": true
+          }
+        }
       }
     ]
   },
